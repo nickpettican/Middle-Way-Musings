@@ -97,6 +97,14 @@ title = "Middle Way Musings"
     external = false
 
   [[params.catalog]]
+    name = "The Awakened One"
+    image = "/images/buddha-cropped.jpg"
+    description = "The Buddha's life and teachings, as told in the three vehicles."
+    url = "https://seeingthebuddha.com"
+    icon = "☸️"
+    external = true
+
+  [[params.catalog]]
     name = "Madhyamaka Wiki"
     image = "/images/Nagarjuna-cropped.png"
     description = "A wiki on the Middle Way philosophy of Emptiness."
