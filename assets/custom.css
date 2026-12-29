@@ -130,7 +130,8 @@ h3,
 h4,
 h5,
 h6,
-a.nav-item {
+a.nav-item,
+.nav-sub {
     font-family: "Noto Sans", "Helvetica Neue", Arial, Helvetica, sans-serif;
 }
 
@@ -606,8 +607,96 @@ a.site-title {
         max-width: 60rem;
     }
 
-    header nav .nav-item + .nav-item {
+    header nav > :is(.nav-item, .nav-group) + * {
         margin-left: 1.25rem !important;
+    }
+}
+
+/* ── Sub-menus: inline list in the mobile menu, dropdown on desktop ── */
+
+.nav-sub {
+    margin-top: -0.75rem;
+    padding-bottom: 0.75rem;
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+.nav-sub a {
+    display: block;
+    line-height: 3.15rem;
+    opacity: 0.7;
+}
+
+/* short screens (e.g. landscape phones): start below the header and scroll */
+@media (max-width: 1023px) and (max-height: 640px) {
+    .nav-wrapper {
+        justify-content: flex-start;
+        padding-top: 5rem;
+        overflow-y: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nav-group {
+        position: relative;
+        padding-block: 0.5rem;
+    }
+
+    .nav-group > .nav-item::after {
+        content: "";
+        display: inline-block;
+        width: 0.35em;
+        height: 0.35em;
+        margin-left: 0.4em;
+        vertical-align: 0.2em;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+    }
+
+    .nav-sub {
+        position: absolute;
+        top: 100%;
+        left: -1rem;
+        margin: 0;
+        padding: 0.4rem 0;
+        text-align: left;
+        font-size: 1rem;
+        white-space: nowrap;
+        background-color: var(--bg);
+        border: 0.5px solid rgb(0 0 0 / 0.1);
+        border-radius: 0.5rem;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.08);
+        visibility: hidden;
+        opacity: 0;
+        /* the delay on closing forgives a slightly stray mouse */
+        transition: opacity 0.15s ease 0.1s, visibility 0.15s ease 0.1s;
+    }
+
+    /* :focus-visible, not :focus-within: a mouse click must not leave it open */
+    .nav-group:not(.dismissed):is(:hover, :has(:focus-visible)) > .nav-sub {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: 0s;
+    }
+
+    .nav-sub a {
+        padding: 0 1rem;
+        line-height: 2.25rem;
+        opacity: 1;
+    }
+
+    .nav-sub a:is(:hover, :focus-visible) {
+        background-color: rgb(0 0 0 / 0.05);
+    }
+
+    .dark .nav-sub {
+        background-color: var(--dark-bg);
+        border-color: rgb(255 255 255 / 0.15);
+    }
+
+    .dark .nav-sub a:is(:hover, :focus-visible) {
+        background-color: rgb(255 255 255 / 0.08);
     }
 }
 

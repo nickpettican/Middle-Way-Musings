@@ -15,8 +15,21 @@ title = "Middle Way Musings"
 
   [[menu.main]]
     identifier = "wiki"
-    name = "Wiki"
+    name = "Wikis"
     url = "/wikis/"
+    weight = 20
+
+  # sub-menu items: set parent to the identifier of a top-level item
+  [[menu.main]]
+    parent = "wiki"
+    name = "Madhyamaka"
+    url = "https://madhyamaka.middlewaymusings.com"
+    weight = 10
+
+  [[menu.main]]
+    parent = "wiki"
+    name = "Pramāṇa (WIP)"
+    url = "https://pramana.middlewaymusings.com"
     weight = 20
 
   [[menu.main]]
